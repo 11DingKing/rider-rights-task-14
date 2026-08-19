@@ -30,7 +30,7 @@ type BatchImportRequest struct {
 func (s *BatchService) Import(ctx context.Context, req BatchImportRequest) (*domain.BatchImportResult, error) {
 	windowID, err := domain.NormalizeBatchWindow(req.WindowID, len(req.Items))
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("validate batch import: %w", err)
 	}
 	req.WindowID = windowID
 	now := s.clock.Now()
